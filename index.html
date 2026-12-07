@@ -1,256 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hari Krishna Dukka — Embedded Engineer focused on Zephyr RTOS, Nordic firmware, BLE FOTA and automotive ECU communication.">
-  <meta name="theme-color" content="#090d16">
-  <title>Hari Krishna Dukka | Embedded & Automotive Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari Krishna Dukka | Embedded Firmware and Automotive V&amp;V Engineer</title>
+<meta name="description" content="Embedded firmware engineer for automotive and embedded roles: CAN FD, UDS, ISO-TP, Zephyr, Nordic nRF, and verification and validation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --ink:#15212b; --muted:#546270; --line:#d5dde4; --accent:#0b6f7c; --accent-bg:#e2f1f3;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f161c;--surface:#16202a;--ink:#e6edf2;--muted:#9aa9b6;--line:#2a3846;--accent:#5cc3d0;--accent-bg:#14343a;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header.top strong{font-weight:600}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--accent)}
+.hero{padding:72px 0 56px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 18px;font-weight:600;letter-spacing:-.02em;max-width:18ch}
+.lead{font-size:20px;color:var(--muted);max-width:60ch;margin:0 0 28px}
+.btns a{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:500;margin:0 10px 10px 0}
+.btns a.primary{background:var(--accent);color:var(--surface)}
+.cycle{margin-top:44px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.cycle p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+.cycle ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cycle li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
+.cycle li:last-child{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:500}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 24px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:20px;margin:0 0 6px;font-weight:600}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px;margin-bottom:20px}
+.case dl{margin:16px 0 0;display:grid;grid-template-columns:130px 1fr;gap:10px 18px}
+.case dt{color:var(--muted);font-size:15px}
+.case dd{margin:0}
+.stack{color:var(--muted);font-size:15px;margin:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 32px}
+.skills h3{font-size:16px;color:var(--muted);font-weight:500}
+.skills p{margin:0}
+.job{margin-bottom:28px}
+.job .when{color:var(--muted);font-size:15px;margin:0 0 6px}
+.job p{margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:15px}
+@media(max-width:600px){.case dl{grid-template-columns:1fr;gap:2px}.case dd{margin-bottom:10px}nav a{margin:0 14px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Hari Krishna home"><span class="brand-mark">HK</span><span>HARI KRISHNA DUKKA<span class="brand-sub">EMBEDDED ENGINEER</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav">
-      <a href="#about">About</a><a href="#skills">Expertise</a><a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#ble-fota-deep-dive">BLE FOTA</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact" class="nav-cta">Contact</a>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Hari Krishna Dukka</strong>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#vv">Verification</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> EMBEDDED SOFTWARE · AUTOMOTIVE ELECTRONICS</div>
-        <h1>Building reliable<br><span class="gradient-text">embedded systems</span><br>from firmware up.</h1>
-        <p class="hero-lead">I'm Hari Krishna Dukka, an Embedded Engineer working with Zephyr RTOS on Nordic nRF platforms, BLE firmware and automotive communication technologies including CAN, CAN FD, UDS and ISO-TP.</p>
-        <div class="hero-actions"><a class="button primary" href="#projects">Explore engineering work <span>↗</span></a><a class="button secondary" href="assets/Hari_Krishna_Resume.pdf" target="_blank" rel="noopener">View resume PDF</a></div>
-        <div class="hero-meta"><span>INDIA</span><span>·</span><span>EMBEDDED FIRMWARE / AUTOMOTIVE / VALIDATION</span></div>
-      </div>
-      <div class="hero-visual">
-        <div class="profile-photo-slot"><img src="assets/professional-profile.png" alt="Portrait of Hari Krishna Dukka"><span class="photo-caption">HARI KRISHNA DUKKA</span></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="chip-card">
-          <div class="chip-top"><span>EMBEDDED SYSTEMS</span><span class="live-dot">● BUILD / TEST</span></div>
-          <svg class="chip-svg" viewBox="0 0 320 250" role="img" aria-label="Abstract microcontroller circuit illustration">
-            <g stroke="#263d5b" stroke-width="2"><path d="M40 45H85 M40 75H85 M40 105H85 M40 135H85 M40 165H85 M40 195H85 M235 45H280 M235 75H280 M235 105H280 M235 135H280 M235 165H280 M235 195H280"/><path d="M110 20V55 M140 20V55 M170 20V55 M200 20V55 M110 195V230 M140 195V230 M170 195V230 M200 195V230"/></g>
-            <rect x="85" y="55" width="150" height="140" rx="12" fill="#101d30" stroke="#43d9c2" stroke-width="2"/>
-            <rect x="105" y="75" width="110" height="100" rx="7" fill="#142944" stroke="#294b70"/>
-            <path d="M120 100H200M120 115H185M120 130H195M120 145H170" stroke="#43d9c2" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-            <circle cx="160" cy="158" r="5" fill="#a78bfa"/>
-            <text x="160" y="188" fill="#9eb4ce" font-size="8" text-anchor="middle" font-family="monospace">MCU / FIRMWARE</text>
-          </svg>
-          <div class="chip-bottom"><span>ZEPHYR RTOS</span><span>BLE</span><span>CAN FD</span></div>
-        </div>
-        <div class="float-tag tag-can">CAN / CAN FD</div><div class="float-tag tag-rtos">ZEPHYR RTOS</div><div class="float-tag tag-mcu">nRF52833</div>
-      </div>
-    </section>
+<main>
+<div class="wrap">
 
-    <section class="visual-strip section-wrap" aria-label="Engineering illustration">
-      <img src="assets/engineering-hero.png" alt="AI-generated illustrative scene of automotive ECU hardware, development board and vehicle network concept">
-      <div class="visual-caption">ENGINEERING VISUAL · AI-GENERATED CONCEPT ART, NOT A PHOTOGRAPH OF PERSONAL HARDWARE</div>
-    </section>
+<div class="hero">
+  <h1>Embedded firmware and automotive validation engineer.</h1>
+  <p class="lead">I develop firmware on Zephyr for Nordic nRF devices and test automotive ECU communication over CAN FD, UDS and ISO-TP. I work on both sides: writing the firmware and building the setups that check it.</p>
+  <div class="btns">
+    <a class="primary" href="#projects">See my projects</a>
+    <a href="https://harikrishnadukka.github.io/assets/Hari_Krishna_Resume.pdf">Download resume</a>
+    <a href="https://github.com/HariKrishnaDukka">GitHub</a>
+  </div>
+  <div class="cycle">
+    <p>How a BLE firmware update moves through MCUboot test-and-confirm:</p>
+    <ol>
+      <li>Upload over BLE</li>
+      <li>Image validated</li>
+      <li>Marked pending</li>
+      <li>Reboot</li>
+      <li>Test boot</li>
+      <li>Confirmed</li>
+    </ol>
+  </div>
+</div>
 
-    <section class="ticker" aria-label="Technical areas"><div>EMBEDDED C <i>✳</i> ZEPHYR RTOS <i>✳</i> nRF52833 <i>✳</i> BLE GATT <i>✳</i> MCUboot <i>✳</i> CAN FD <i>✳</i> UDS / ISO-TP <i>✳</i> SPI / I²C</div></section>
+<section id="projects">
+  <h2>Projects</h2>
 
-    <section class="content-section section-wrap" id="about">
-      <div class="section-heading"><span class="section-index">01 / PROFILE</span><h2>About <span class="gradient-text">the engineer.</span></h2></div>
-      <div class="about-grid">
-        <div><p class="large-copy">Embedded Engineer focused on real-time firmware, wireless device functionality and automotive ECU communication.</p></div>
-        <div class="body-copy"><p>I develop firmware for Nordic nRF controllers using Zephyr RTOS, including device integration through SPI and I²C, BLE application development and firmware update workflows. My work includes the Zephyr Device Driver Model, Devicetree overlays, Kconfig and the CMake/west build system.</p><p>My automotive experience includes CAN and CAN FD communication, UDS diagnostics, ISO-TP message transport, CAN message analysis and virtual ECU testing. I also have project experience in sensor integration, ADAS-oriented prototypes and computer vision.</p><div class="fact-row"><div><strong>2025–NOW</strong><span>Embedded Engineer</span></div><div><strong>EEE</strong><span>B.Tech background</span></div><div><strong>BUILD · DEBUG</strong><span>Engineering focus</span></div></div></div>
-      </div>
-    </section>
+  <article class="case">
+    <h3>ECU firmware update over CAN FD with UDS</h3>
+    <p class="stack">UDS · ISO-TP · CAN / CAN FD</p>
+    <dl>
+      <dt>Problem</dt>
+      <dd>Transfer a firmware image to an ECU using standard diagnostic services.</dd>
+      <dt>What I built</dt>
+      <dd>A host-side update workflow using UDS services, with ISO-TP segmenting diagnostic data across CAN and CAN FD frames.</dd>
+      <!-- TODO: add repo link, the UDS service sequence used, and a CAN trace screenshot. -->
+    </dl>
+  </article>
 
-    <section class="content-section section-wrap" id="skills">
-      <div class="section-heading"><span class="section-index">02 / TECHNICAL EXPERTISE</span><h2>Tools of the <span class="gradient-text">trade.</span></h2></div>
-      <div class="skill-grid">
-        <article class="skill-card"><div class="skill-icon">⌘</div><h3>Programming</h3><p>Embedded C · C · C++ · Python · CAPL</p></article>
-        <article class="skill-card"><div class="skill-icon">▦</div><h3>Embedded &amp; RTOS</h3><p>Zephyr RTOS · Device Driver Model · Devicetree · Kconfig · CMake / west</p></article>
-        <article class="skill-card"><div class="skill-icon">⇄</div><h3>Automotive Protocols</h3><p>CAN · CAN FD · UDS · ISO-TP · ECU diagnostics · Firmware update workflows</p></article>
-        <article class="skill-card"><div class="skill-icon">◈</div><h3>Wireless &amp; Interfaces</h3><p>BLE GAP / GATT · SPI · I²C · UART · Serial communication</p></article>
-        <article class="skill-card"><div class="skill-icon">◷</div><h3>Platforms &amp; Hardware</h3><p>Nordic nRF52833 DK · STM32H745I-DISCO · Arduino Mega 2560 · MCP2515</p></article>
-        <article class="skill-card"><div class="skill-icon">⌁</div><h3>Testing &amp; Tools</h3><p>TSMaster · CANalyzer · nRF Connect SDK · Linux · Git (basic) · UART logging</p></article>
-        <article class="skill-card"><div class="skill-icon">◎</div><h3>Embedded Linux</h3><p>Linux kernel · Device drivers · Device Tree · Yocto (listed exposure)</p></article>
-        <article class="skill-card"><div class="skill-icon">◉</div><h3>Perception &amp; Vision</h3><p>OpenCV · Image processing · Ultrasonic sensors · IMU · Camera integration</p></article>
-        <article class="skill-card"><div class="skill-icon">◇</div><h3>Automotive Engineering</h3><p>ECU communication · ADAS perception systems · HIL / SIL exposure · ISO 26262 fundamentals</p></article>
-      </div>
-      <p class="section-note">Skills are presented from the supplied resume. Proficiency should be discussed in terms of the specific implementation and validation evidence available for each item.</p>
-    </section>
+  <article class="case">
+    <h3>Virtual ECU and diagnostic tester on Linux</h3>
+    <p class="stack">SocketCAN · vcan · UDS · ISO-TP</p>
+    <dl>
+      <dt>Problem</dt>
+      <dd>Test diagnostic communication without physical ECU hardware.</dd>
+      <dt>What I built</dt>
+      <dd>A virtual ECU and a tester exchanging UDS messages over a vcan interface, covering both Classic CAN and CAN FD message flows.</dd>
+      <!-- TODO: add repo link and a terminal log of a diagnostic session. -->
+    </dl>
+  </article>
 
-    <section class="content-section section-wrap" id="projects">
-      <div class="section-heading"><span class="section-index">03 / SELECTED ENGINEERING WORK</span><h2>Projects &amp; <span class="gradient-text">implementations.</span></h2><p class="section-intro">Project summaries are based on the supplied resume and previously discussed engineering work. Open a case study for its architecture, engineering considerations and evidence checklist.</p></div>
-      <div class="project-grid">
-        <article class="project-card featured"><div class="project-top"><span class="project-type">WIRELESS · BOOTLOADER</span><span class="project-number">01</span></div><div class="project-art art-ble"><div class="signal-ring"></div><div class="signal-core">BLE</div></div><h3>BLE Firmware Over-the-Air Update</h3><p>BLE FOTA using the Zephyr BLE stack, MCUboot and MCUmgr/SMP, including image signing, wireless upload, image confirmation and rollback support.</p><div class="tags"><span>nRF52833</span><span>MCUboot</span><span>MCUmgr / SMP</span><span>Zephyr</span></div><a href="#project-details" class="text-link" data-project="blefota">View case study ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">AUTOMOTIVE · DIAGNOSTICS</span><span class="project-number">02</span></div><div class="project-art art-fota"><div class="node node-a">TESTER</div><div class="node node-b">CAN FD</div><div class="node node-c">ECU</div><div class="flow-line"></div></div><h3>CAN FD ECU Firmware Update</h3><p>Host-side ECU firmware update workflow using UDS services over CAN / CAN FD, with ISO-TP handling for diagnostic data transfer.</p><div class="tags"><span>UDS</span><span>ISO-TP</span><span>CAN FD</span></div><a href="#project-details" class="text-link" data-project="canfota">View case study ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">LINUX · VIRTUAL ECU</span><span class="project-number">03</span></div><div class="project-art art-can"><div class="bus-label">VIRTUAL CAN NETWORK</div><div class="ecu-row"><b>ECU</b><i></i><b>vcan0</b><i></i><b>TESTER</b></div></div><h3>Virtual ECU &amp; Diagnostics</h3><p>Virtual ECU and diagnostic tester setup using Linux SocketCAN and vcan, with UDS communication, ISO-TP handling and CAN Classic / CAN FD message flows.</p><div class="tags"><span>SocketCAN</span><span>vcan</span><span>UDS</span><span>C</span></div><a href="#project-details" class="text-link" data-project="virtualecu">View case study ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">AUTOMOTIVE · NETWORKING</span><span class="project-number">04</span></div><div class="project-art art-can"><div class="ecu-row"><b>MCP2515</b><i></i><b>CAN BUS</b><i></i><b>TSMASTER</b></div></div><h3>CAN Communication Framework</h3><p>Microcontroller-based CAN communication using MCP2515 modules; configured message IDs, transmitted and received frames, and analyzed traffic with TSMaster.</p><div class="tags"><span>Arduino Mega</span><span>MCP2515</span><span>TSMaster</span></div><a href="#project-details" class="text-link" data-project="canframework">View case study ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">SENSORS · ADAS</span><span class="project-number">05</span></div><div class="project-art art-sensor"><div class="wave">∿ ◉ ∿ ◉ ∿</div><div class="sensor-label">ULTRASONIC · IMU · CAMERA</div></div><h3>ADAS Perception Prototype</h3><p>Integrated ultrasonic sensors, IMU and camera modules for obstacle-detection experiments, using Arduino hardware interfacing and Python / OpenCV processing.</p><div class="tags"><span>Ultrasonic</span><span>IMU</span><span>OpenCV</span><span>Arduino</span></div><a href="#project-details" class="text-link" data-project="adas">View case study ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">DUAL-CORE · INTER-PROCESSOR COMMUNICATION</span><span class="project-number">07</span></div><div class="project-art art-can"><div class="ecu-row"><b>M7</b><i></i><b>HSEM</b><i></i><b>M4</b></div><div class="bus-label">SHARED SRAM · IPC</div></div><h3>STM32H745 Dual-Core Calculator IPC</h3><p>Zephyr on Cortex-M7 and bare-metal firmware on Cortex-M4, exchanging calculator requests and results through shared SRAM with HSEM synchronization and interrupt notification.</p><div class="tags"><span>STM32H745I-DISCO</span><span>Zephyr</span><span>HSEM</span><span>Shared SRAM</span><span>LVGL</span></div><a href="#project-details" class="text-link" data-project="dualcoreipc">View case study ↗</a></article>
-        <article class="project-card"><div class="project-top"><span class="project-type">COMPUTER VISION · SERIAL</span><span class="project-number">06</span></div><div class="project-art art-vision"><div class="face-frame"><span></span><span></span><span></span><span></span><b>VISION</b></div></div><h3>Embedded Vision / Access Control</h3><p>Facial-recognition functionality using Python and OpenCV, integrated with Arduino through serial communication for an automotive access-control use case.</p><div class="tags"><span>Python</span><span>OpenCV</span><span>Arduino</span><span>UART</span></div><a href="#project-details" class="text-link" data-project="vision">View case study ↗</a></article>
-      </div>
-      <div class="documentation-rule"><strong>PROJECT EVIDENCE STANDARD</strong><span>Each case study separates implemented functionality from proposed verification. No generated diagram, illustration or sample trace is presented as measured test evidence.</span></div>
-      <div id="project-details" class="case-study" aria-live="polite"><div class="case-placeholder"><span class="section-index">PROJECT CASE STUDY</span><h3>Select a project to inspect its technical documentation.</h3><p>Each case study covers objective, architecture, implementation scope, verification evidence and engineering limitations.</p></div></div>
-    </section>
+  <article class="case">
+    <h3>BLE firmware update on nRF52833 and nRF5340</h3>
+    <p class="stack">nRF Connect SDK 2.7.0 · Zephyr · MCUboot · MCUmgr/SMP</p>
+    <dl>
+      <dt>Problem</dt>
+      <dd>Update device firmware wirelessly and recover safely if the new image fails.</dd>
+      <dt>What I built</dt>
+      <dd>BLE firmware update using MCUboot test-and-confirm: the new image runs on trial and becomes permanent only after the application confirms it. A custom GATT control input triggers validation of the uploaded image, which is checked with SHA-256 hashing and CRC. I drove updates from nRF Device Manager and nRF Connect for Mobile.</dd>
+      <dt>Targets</dt>
+      <dd>nRF52833 DK, and nRF5340 DK for the application-core image.</dd>
+      <dt>Scope</dt>
+      <dd>On the nRF5340, only the application core is updated. Network-core updates and multi-image updates are not covered.</dd>
+      <!-- TODO before publishing: add repo link, image size, transfer time, and a boot/confirm/revert log excerpt. State the signing algorithm and key type only after checking the build config. -->
+    </dl>
+  </article>
 
+  <article class="case">
+    <h3>Dual-core calculator on STM32H745</h3>
+    <p class="stack">STM32H745I-DISCO · Zephyr · HSEM · shared SRAM · LVGL</p>
+    <dl>
+      <dt>Problem</dt>
+      <dd>Exchange requests and results between two processor cores safely.</dd>
+      <dt>What I built</dt>
+      <dd>Zephyr on the Cortex-M7 and bare-metal firmware on the Cortex-M4. The cores pass calculator requests and results through shared SRAM, with HSEM for synchronization and an interrupt to notify the other core.</dd>
+      <!-- TODO: add repo link and a photo of the board running the calculator. -->
+    </dl>
+  </article>
 
-    <section class="content-section section-wrap" id="architecture">
-      <div class="section-heading"><span class="section-index">04 / SYSTEM ARCHITECTURE</span><h2>How the systems <span class="gradient-text">fit together.</span></h2><p class="section-intro">Conceptual architecture diagrams to explain the major software and communication layers. Confirm exact implementation details before treating these as as-built designs.</p></div>
-      <div class="architecture-grid">
-        <article class="architecture-card"><img src="assets/ble_fota_architecture.svg" alt="Conceptual BLE FOTA architecture showing client, BLE link, MCUmgr/SMP and MCUboot"><h3>BLE FOTA</h3><p>BLE transport, MCUmgr/SMP image management and MCUboot image lifecycle.</p></article>
-        <article class="architecture-card"><img src="assets/canfd_uds_update.svg" alt="Conceptual CAN FD UDS update workflow from host tool through ISO-TP to ECU diagnostics"><h3>CAN FD UDS Update</h3><p>Host-side UDS workflow and ISO-TP transport over CAN / CAN FD.</p></article>
-        <article class="architecture-card"><img src="assets/virtual_ecu_architecture.svg" alt="Virtual ECU software test architecture using tester, SocketCAN, vcan0 and virtual ECU"><h3>Virtual ECU</h3><p>Tester and virtual ECU processes communicating through Linux SocketCAN.</p></article>
-        <article class="architecture-card"><img src="assets/stm32h745_dualcore_concept.svg" alt="Conceptual STM32H745 dual-core architecture with Cortex-M7, IPC and Cortex-M4"><h3>STM32H745 Calculator IPC</h3><p>Conceptual view of the user-confirmed calculator request-response implementation. See the project case study for confirmed details and implementation boundaries.</p></article>
-      </div>
-      <p class="section-note">These are vector diagrams generated for explanation. They are not screenshots of firmware, debugger output, measured timing or proof of implementation.</p>
-    </section>
+  <p class="stack">Earlier prototypes: CAN messaging with MCP2515 modules analyzed in TSMaster, an ultrasonic/IMU/camera obstacle-detection experiment, and a face-recognition access-control demo using Python, OpenCV and Arduino.</p>
+</section>
 
+<section id="vv">
+  <h2>Verification and validation</h2>
+  <p>Firmware is only finished once it has been tested. These are the methods I have used so far.</p>
+  <div class="skills">
+    <div><h3>Bus analysis</h3><p>Sent and received CAN frames with configured message IDs on MCP2515 modules and analyzed the traffic in TSMaster.</p></div>
+    <div><h3>Testing without hardware</h3><p>Ran a virtual ECU and a diagnostic tester over Linux SocketCAN (vcan) to exercise UDS and ISO-TP flows on Classic CAN and CAN FD.</p></div>
+    <div><h3>Update validation</h3><p>Checked uploaded firmware images with SHA-256 and CRC before confirmation, and relied on MCUboot test-and-confirm so an unconfirmed image can revert.</p></div>
+    <div><h3>Debugging</h3><p>UART logging on target boards, and message-level analysis of CAN traffic to find where a diagnostic exchange failed.</p></div>
+    <div><h3>Standards</h3><p>ISO 26262 fundamentals and awareness; UDS diagnostic services and ISO-TP transport.</p></div>
+  </div>
+  <!-- TODO: add 3 to 5 real test cases as a table (test, setup, expected, actual, pass/fail) and a screenshot of a TSMaster or CANalyzer trace. Only list tests you actually ran. -->
+</section>
 
-    <section class="content-section section-wrap" id="ble-fota-deep-dive">
-      <div class="section-heading"><span class="section-index">08 / FEATURED TECHNICAL DEEP DIVE</span><h2>BLE FOTA: from <span class="gradient-text">upload to boot.</span></h2>
-        <p class="section-intro">A technical explanation of the BLE firmware-update work listed in the supplied resume. The architecture below is a conceptual reconstruction; exact project configuration and implementation evidence must be checked before publishing detailed claims.</p>
-      </div>
-
-      <div class="confirmed-config">
-        <div class="confirmed-config-head"><span class="section-index">CONFIRMED CONFIGURATION</span><span class="config-pill">USER-VERIFIED</span></div>
-        <div class="confirmed-config-grid">
-          <div><small>SDK</small><strong>nRF Connect SDK 2.7.0</strong></div>
-          <div><small>BOOTLOADER</small><strong>MCUboot</strong></div>
-          <div><small>nRF52833 DK</small><strong>BLE FOTA target</strong></div>
-          <div><small>nRF5340 DK</small><strong>Application-core update only</strong></div>
-        </div>
-        <p>For nRF5340, this case study covers the application-core image update. Network-core firmware update and simultaneous multi-image DFU are explicitly outside the claimed implementation scope.</p>
-      </div>
-      <div class="fota-summary">
-        <div><span class="fota-kicker">TARGET PLATFORM</span><strong>Nordic nRF platform</strong><small>nRF52833 is listed in the resume's development-board skills</small></div>
-        <div><span class="fota-kicker">SOFTWARE STACK</span><strong>Zephyr + BLE</strong><small>MCUmgr / SMP and MCUboot</small></div>
-        <div><span class="fota-kicker">REPORTED CAPABILITIES</span><strong>Signed image · Upload · Confirm · Rollback</strong><small>As described in the supplied resume</small></div>
-      </div>
-
-
-      <div class="ncs-config">
-        <span class="section-index">IMPLEMENTATION CONFIGURATION / NCS 2.7.0</span>
-        <h3>Build and update responsibilities</h3>
-        <p>The following are the relevant configuration concepts for this stack. They are reference configuration examples, not a dump of your actual project files.</p>
-        <div class="config-code">
-          <span>sysbuild.conf — MCUboot integration</span>
-          <pre>SB_CONFIG_BOOTLOADER_MCUBOOT=y</pre>
-        </div>
-        <div class="config-code">
-          <span>prj.conf — BLE MCUmgr FOTA support (NCS option)</span>
-          <pre>CONFIG_NCS_SAMPLE_MCUMGR_BT_OTA_DFU=y</pre>
-        </div>
-        <p>Confirm the exact options and any project-specific overrides in the actual NCS 2.7.0 workspace before publishing these snippets as your as-built configuration. The BLE FOTA option enables the MCUmgr Bluetooth DFU support path; MCUboot provides the bootloader and image-selection lifecycle. These are separate responsibilities.</p>
-      </div>
-      <div class="platform-compare">
-        <h3>Two target platforms — one FOTA engineering discipline</h3>
-        <img src="assets/nordic_fota_platform_comparison.svg" alt="Comparison of nRF52833 single-core and nRF5340 dual-core platforms and their memory capacities">
-        <p class="section-note">Flash and RAM figures are SoC capacities, not free space available for firmware images. Bootloader, application, settings, network stack, partition layout and update strategy consume memory.</p>
-      </div>
-      <div class="platform-grid">
-        <article class="platform-card">
-          <span class="section-index">PLATFORM A / nRF52 SERIES</span>
-          <h3>nRF52833 DK</h3>
-          <p class="platform-spec">64 MHz Cortex-M4 · 512 KB Flash · 128 KB RAM</p>
-          <p>Single-core SoC. The application and Bluetooth LE software execute on the Cortex-M4. The BLE FOTA case study should document the selected board target, application image, MCUboot configuration, flash partitions and RAM use.</p>
-          <h4>Engineering focus</h4>
-          <ul><li>Fit application, bootloader and image slots into 512 KB flash.</li><li>Measure peak RAM under BLE transfer and image-management activity.</li><li>Verify image slot boundaries, erase alignment and trailer / metadata space.</li><li>Check the exact MCUboot upgrade mode and recovery behaviour.</li></ul>
-        </article>
-        <article class="platform-card">
-          <span class="section-index">PLATFORM B / nRF53 SERIES</span>
-          <h3>nRF5340 DK</h3>
-          <p class="platform-spec">Application core: Cortex-M33, 1 MB Flash / 512 KB RAM · Network core: Cortex-M33, 256 KB Flash / 64 KB RAM</p>
-          <p>Dual-core SoC. Your confirmed FOTA scope is the application-core image only. The network-core firmware is not part of this documented update workflow. The two cores have separate flash and RAM resources.</p>
-          <h4>Engineering focus</h4>
-          <ul><li>Identify application-core versus network-core build targets and artifacts.</li><li>Document the relevant image and flash partition map for each core.</li><li>Keep the network-core firmware unchanged in this documented update scope.</li><li>Verify application-core image upload, boot, confirmation and revert behaviour independently.</li></ul>
-        </article>
-      </div>
-      <div class="platform-caution"><strong>Important:</strong> Do not describe the nRF5340 as merely a larger nRF52833. It has two Cortex-M33 cores with separate memory resources. An application-core image update does not automatically prove that network-core firmware is also updated. State the exact target image and update scope.</div>
-
-      <figure class="fota-sequence"><img src="assets/ble_fota_sequence.svg" alt="Conceptual BLE FOTA sequence diagram showing client, GATT, MCUmgr/SMP, flash image storage and MCUboot lifecycle"><figcaption>Conceptual sequence diagram. Confirm GATT service configuration, image-slot layout, boot mode and confirmation path against the actual firmware.</figcaption></figure>
-      <div class="fota-content-grid">
-        <article class="fota-info-card"><span class="section-index">A / TRANSPORT</span><h3>BLE GATT + MCUmgr/SMP</h3><p>The BLE link carries management traffic between the client and the embedded target. MCUmgr/SMP provides the management protocol used for image upload. GATT service and characteristic details, MTU, connection interval and chunk size must be taken from the actual configuration and client logs.</p></article>
-        <article class="fota-info-card"><span class="section-index">B / IMAGE STORAGE</span><h3>Flash image management</h3><p>The uploaded image is stored according to the project's flash partition layout. The secondary slot, scratch or swap area, trailer metadata and image capacity depend on the selected MCUboot configuration. Do not publish a memory map until it is checked against the board's partition definition.</p></article>
-        <article class="fota-info-card"><span class="section-index">C / TRUST</span><h3>Image signing and validation</h3><p>The resume reports firmware image signing. Document the signing algorithm, public-key location, key provisioning and bootloader validation configuration only after inspecting the actual build configuration. Never include private signing keys in a public repository.</p></article>
-        <article class="fota-info-card"><span class="section-index">D / BOOT LIFECYCLE</span><h3>Confirmation and rollback</h3><p>The resume reports image confirmation and rollback support. In a test/revert update strategy, the newly booted application must confirm successful operation according to the project's configured API and policy; otherwise the bootloader can revert according to its mode. Confirm the exact swap strategy and code path.</p></article>
-      </div>
-      <div class="fota-state">
-        <h3>Update lifecycle — conceptual state model</h3>
-        <div class="state-flow"><span>RUNNING IMAGE</span><b>→</b><span>IMAGE UPLOAD</span><b>→</b><span>IMAGE PENDING</span><b>→</b><span>REBOOT</span><b>→</b><span>TEST BOOT</span><b>→</b><span>CONFIRMED</span></div>
-        <p class="section-note">Failure or missing confirmation may lead to a revert only when the configured MCUboot update mode supports that behaviour. This is a conceptual state model, not a trace captured from your device.</p>
-      </div>
-      <div class="fota-test-grid">
-        <div><h3>Verification matrix to capture</h3><ul>
-          <li>Valid signed image upload and completion status</li>
-          <li>Boot into the newly uploaded image</li>
-          <li>Application health check and image confirmation</li>
-          <li>Unconfirmed test image and expected revert behaviour</li>
-          <li>Interrupted BLE connection during image transfer</li>
-          <li>Insufficient flash capacity / invalid image handling</li>
-          <li>Rejected image signature or incompatible image</li>
-          <li>Power interruption and recovery behaviour, if safely tested</li>
-        </ul></div>
-        <div><h3>Evidence to add from your work</h3><ul>
-          <li>Board model and SoC revision</li>
-          <li>NCS / Zephyr version and board target</li>
-          <li>Relevant prj.conf and MCUboot configuration excerpts</li>
-          <li>Partition manager / flash map output</li>
-          <li>MCUmgr upload logs and BLE connection details</li>
-          <li>Image signing command with keys removed</li>
-          <li>Boot, confirmation and revert logs</li>
-          <li>Measured image size and transfer duration</li>
-        </ul></div>
-      </div>
-      <div class="fota-honesty"><strong>Implementation boundary:</strong> The supplied resume confirms BLE FOTA, Zephyr BLE, MCUboot, MCUmgr/SMP, image signing, wireless upload, image confirmation and rollback support. It does not specify the exact GATT UUIDs, flash layout, MCUboot swap mode, signing algorithm, image size, transfer speed or fault-injection results. Those details remain intentionally unspecified until supported by project files or logs.</div>
-    </section>
-
-    <section class="content-section section-wrap" id="experience">
-      <div class="section-heading"><span class="section-index">04 / PROFESSIONAL EXPERIENCE</span><h2>Experience in <span class="gradient-text">practice.</span></h2></div>
-      <div class="timeline">
-        <div class="timeline-item"><span class="timeline-marker"></span><div><span class="project-type">DEC 2025 — PRESENT · PERUNGUDI</span><h3>Embedded Engineer · SpanIdea Systems</h3><p>Develop real-time firmware for Nordic nRF controllers using Zephyr RTOS. Work with the Device Driver Model, Devicetree overlays, Kconfig and CMake/west; implement SPI/I²C sensor interfacing; develop BLE firmware with custom GATT services and characteristics; and work on BLE FOTA using MCUboot and MCUmgr/SMP, including image signing, upload, confirmation and rollback integration.</p></div></div>
-        <div class="timeline-item"><span class="timeline-marker"></span><div><span class="project-type">JAN 2025 — APR 2025</span><h3>Embedded Systems Intern · Eagle Technologies</h3><p>Configured and transmitted CAN messages using MCP2515 modules and analyzed CAN traffic with TSMaster. Applied UDS diagnostic concepts, developed Arduino-based automotive prototypes, integrated ultrasonic / IMU / camera sensors and implemented Python camera-processing and serial-communication scripts.</p></div></div>
-      </div>
-    </section>
-
-    <section class="content-section section-wrap" id="education">
-      <div class="section-heading"><span class="section-index">05 / EDUCATION &amp; TRAINING</span><h2>Academic <span class="gradient-text">foundation.</span></h2></div>
-      <div class="education-grid">
-        <article class="education-card"><span class="project-type">JUN 2022 — MAY 2025</span><h3>Bapatla Engineering College</h3><p>Bachelor of Technology (B.Tech)</p><small>Electrical &amp; Electronics Engineering</small></article>
-        <article class="education-card"><span class="project-type">JUL 2019 — JUL 2022</span><h3>Sai Ganapathi Engineering Polytechnic College</h3><p>Diploma</p><small>Electrical &amp; Electronics Engineering</small></article>
-        <article class="education-card"><span class="project-type">2007 — 2019</span><h3>St. Ann’s E.M. High School</h3><p>Secondary School Certificate</p><small>Mangalapalem</small></article>
-      </div>
-      <div class="cert-list"><h3>Certifications &amp; training</h3><p>Automotive Embedded Systems — Eagle Technologies (4-month internship) · ISO 26262 fundamentals and awareness · nRF Connect SDK Fundamentals — Nordic DevAcademy · Bluetooth Low Energy Fundamentals — Nordic DevAcademy.</p></div>
-    </section>
-
-    <section class="content-section section-wrap resume-section" id="resume">
-      <div><span class="section-index">06 / RESUME</span><h2>Review my <span class="gradient-text">resume.</span></h2><p>Download the resume supplied with this portfolio.</p></div>
-      <a class="button secondary" href="assets/Hari_Krishna_Resume.pdf" target="_blank" rel="noopener">Open resume PDF ↗</a>
-    </section>
-
-    <section class="content-section section-wrap contact-section" id="contact">
-      <div class="section-heading"><span class="section-index">07 / CONTACT</span><h2>Let's connect on <span class="gradient-text">engineering.</span></h2><p class="section-intro">For embedded firmware, Nordic / Zephyr development, automotive electronics, ECU diagnostics and validation opportunities.</p></div>
-      <div class="contact-row"><div><span class="contact-label">EMAIL</span><a href="mailto:harikrishnadukka8@gmail.com">harikrishnadukka8@gmail.com</a></div><div><span class="contact-label">PHONE</span><a href="tel:+918897121992">+91 88971 21992</a></div><div><span class="contact-label">GITHUB</span><a href="https://github.com/HariKrishnaDukka" target="_blank" rel="noopener">github.com/HariKrishnaDukka ↗</a></div><div><span class="contact-label">LINKEDIN</span><a href="https://www.linkedin.com/in/hari-krishna-dukka/" target="_blank" rel="noopener">linkedin.com/in/hari-krishna-dukka ↗</a></div><div><span class="contact-label">LOCATION</span><span>Andhra Pradesh, India</span></div></div>
-    </section>
-  </main>
-  <footer><a class="brand" href="#home"><span class="brand-mark">HK</span><span>HARI KRISHNA DUKKA<span class="brand-sub">ENGINEERING PORTFOLIO</span></span></a><span>© <span id="year"></span> Hari Krishna Dukka</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
-  <script src="script.js"></script>
-
-<section class="section" id="ble-fota-implementation-notes">
-  <div class="container">
-    <h2>BLE FOTA — confirmed implementation details</h2>
-    <ul>
-      <li>Platforms: nRF52833 DK and nRF5340 DK (application core only).</li>
-      <li>SDK and bootloader: nRF Connect SDK 2.7.0 with MCUboot.</li>
-      <li>Upgrade strategy: MCUboot test-and-confirm.</li>
-      <li>Image checks: SHA-256 hashing and CRC validation of the complete uploaded firmware image.</li>
-      <li>Custom GATT: application-specific control input used to trigger firmware validation.</li>
-      <li>Mobile tools used: nRF Device Manager and nRF Connect for Mobile.</li>
-    </ul>
-    <p><strong>Implementation boundary:</strong> The exact SHA-256 digest comparison path, CRC implementation details, signing algorithm, and key-management method have not yet been verified. SHA-256 hashing and CRC checking are not, by themselves, proof of asymmetric digital-signature authentication.</p>
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Languages</h3><p>Embedded C, C++, Python</p></div>
+    <div><h3>RTOS and build</h3><p>Zephyr, device driver model, Devicetree, Kconfig, CMake and west</p></div>
+    <div><h3>Wireless and updates</h3><p>BLE GAP and GATT, MCUboot, MCUmgr/SMP</p></div>
+    <div><h3>Interfaces</h3><p>SPI, I²C, UART</p></div>
+    <div><h3>Automotive</h3><p>CAN, CAN FD, UDS, ISO-TP, ISO 26262 fundamentals</p></div>
+    <div><h3>Validation tools</h3><p>TSMaster, CANalyzer, CAPL, SocketCAN, UART logging</p></div>
+    <div><h3>SDKs and boards</h3><p>nRF Connect SDK; nRF52833 DK, nRF5340 DK, STM32H745I-DISCO, Arduino Mega 2560</p></div>
   </div>
 </section>
 
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job">
+    <h3>Embedded Engineer, SpanIdea Systems</h3>
+    <p class="when">December 2025 to present · Perungudi</p>
+    <p>Build firmware for Nordic nRF devices on Zephyr: SPI and I²C sensor drivers, BLE applications with custom GATT services, and BLE firmware updates with MCUboot and MCUmgr/SMP.</p>
+    <!-- TODO: add one measurable outcome (e.g. update size, transfer time, devices supported). -->
+  </div>
+  <div class="job">
+    <h3>Embedded Systems Intern, Eagle Technologies</h3>
+    <p class="when">January to April 2025</p>
+    <p>Sent and received CAN messages with MCP2515 modules and analyzed the traffic in TSMaster. Built Arduino-based automotive prototypes and wrote Python scripts for camera processing and serial communication.</p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="job"><h3>B.Tech, Electrical and Electronics Engineering</h3><p class="when">Bapatla Engineering College · 2022 to 2025</p></div>
+  <div class="job"><h3>Diploma, Electrical and Electronics Engineering</h3><p class="when">Sai Ganapathi Engineering Polytechnic College · 2019 to 2022</p></div>
+  <p class="stack">Courses: nRF Connect SDK Fundamentals and Bluetooth Low Energy Fundamentals (Nordic DevAcademy).</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Open to embedded firmware development and verification and validation roles in automotive and embedded systems.</p>
+  <p><a href="mailto:harikrishnadukka8@gmail.com">harikrishnadukka8@gmail.com</a><br>
+  <a href="https://www.linkedin.com/in/hari-krishna-dukka/">LinkedIn</a> · <a href="https://github.com/HariKrishnaDukka">GitHub</a></p>
+</section>
+
+</div>
+</main>
+
+<footer><div class="wrap">© Hari Krishna Dukka</div></footer>
 </body>
 </html>
