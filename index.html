@@ -31,11 +31,14 @@ h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 18px;font-weight:60
 .lead{font-size:20px;color:var(--muted);max-width:60ch;margin:0 0 28px}
 .btns a{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:500;margin:0 10px 10px 0}
 .btns a.primary{background:var(--accent);color:var(--surface)}
-.cycle{margin-top:44px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
-.cycle p{margin:0 0 14px;font-size:15px;color:var(--muted)}
-.cycle ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.cycle li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
-.cycle li:last-child{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:500}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.steps li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg);animation:hl 12s infinite}
+.steps li:nth-child(1){animation-delay:0s}
+.steps li:nth-child(2){animation-delay:2s}
+.steps li:nth-child(3){animation-delay:4s}
+.steps li:nth-child(4){animation-delay:6s}
+.steps li:nth-child(5){animation-delay:8s}
+.steps li:nth-child(6){animation-delay:10s}
 section{padding:48px 0;border-top:1px solid var(--line)}
 h2{font-size:26px;margin:0 0 24px;font-weight:600;letter-spacing:-.01em}
 h3{font-size:20px;margin:0 0 6px;font-weight:600}
@@ -53,9 +56,42 @@ h3{font-size:20px;margin:0 0 6px;font-weight:600}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:15px}
 @media(max-width:600px){.case dl{grid-template-columns:1fr;gap:2px}.case dd{margin-bottom:10px}nav a{margin:0 14px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.short{margin:14px 0 0}
+.viz{margin:18px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.viz svg{width:100%;height:auto;display:block}
+.viz figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.bus{stroke:var(--accent);stroke-width:3;fill:none}
+.stub{stroke:var(--muted);stroke-width:1.5;fill:none}
+.tx{fill:var(--ink);font:500 13px "IBM Plex Sans",sans-serif;text-anchor:middle}
+.sm{fill:var(--muted);font:400 11px "IBM Plex Sans",sans-serif;text-anchor:middle}
+.pk{fill:var(--accent)}
+.pt{fill:var(--surface);font:600 10px "IBM Plex Sans",sans-serif;text-anchor:middle}
+.m{opacity:0;animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:linear}
+.lr{animation-name:lr}.rl{animation-name:rl}
+.nd{animation:pulse 3s ease-in-out infinite}
+@keyframes lr{0%{transform:translateX(0);opacity:0}4%{opacity:1}22%{opacity:1}25%,100%{transform:translateX(var(--d));opacity:0}}
+@keyframes rl{0%{transform:translateX(var(--d));opacity:0}4%{opacity:1}22%{opacity:1}25%,100%{transform:translateX(0);opacity:0}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes hl{0%,14%{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}16%,100%{background:var(--bg);border-color:var(--line);color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){.m{display:none}.nd,.steps li{animation:none}}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 22%,#000 85%);mask-image:radial-gradient(ellipse at center,transparent 22%,#000 85%)}
+.bgfx svg{width:100%;height:100%;display:block}
+.bgfx path{fill:none;stroke-linejoin:round}
+.trace path{stroke:var(--line);stroke-width:2}
+.dots circle{fill:var(--line)}
+.pulse{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;opacity:.5;stroke-dasharray:50 950;animation:run linear infinite}
+@keyframes run{from{stroke-dashoffset:0}to{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:reduce){.pulse{display:none}}
+.bgimg{position:fixed;inset:-4%;z-index:-2;pointer-events:none;background:url("assets/bg.jpg") center/cover no-repeat;opacity:.16;animation:drift 45s ease-in-out infinite alternate}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgimg{opacity:.28}}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.5%,1%)}}
+@media(prefers-reduced-motion:reduce){.bgimg{animation:none}}
 </style>
 </head>
 <body>
+<div class="bgimg" aria-hidden="true"></div>
+<div class="bgfx" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g class="trace"><path d="M0 120H220V200H420V120H640"/><path d="M1200 160H980V260H820V180H700"/><path d="M0 420H160V520H380V600H560"/><path d="M1200 480H1020V400H860V520H720"/><path d="M300 800V700H480V640"/><path d="M900 800V720H1040V640H1200"/><path d="M0 700H120V760H260"/><path d="M600 0V70H760V30H900"/></g><g class="dots"><circle cx="640" cy="120" r="4"/><circle cx="700" cy="180" r="4"/><circle cx="560" cy="600" r="4"/><circle cx="720" cy="520" r="4"/><circle cx="480" cy="640" r="4"/><circle cx="260" cy="760" r="4"/><circle cx="900" cy="30" r="4"/><circle cx="0" cy="120" r="4"/><circle cx="1200" cy="160" r="4"/></g><path class="pulse" pathLength="1000" style="animation-duration:11s;animation-delay:-0s" d="M0 120H220V200H420V120H640"/><path class="pulse" pathLength="1000" style="animation-duration:13s;animation-delay:-2s" d="M1200 160H980V260H820V180H700"/><path class="pulse" pathLength="1000" style="animation-duration:15s;animation-delay:-4s" d="M0 420H160V520H380V600H560"/><path class="pulse" pathLength="1000" style="animation-duration:12s;animation-delay:-6s" d="M1200 480H1020V400H860V520H720"/><path class="pulse" pathLength="1000" style="animation-duration:9s;animation-delay:-8s" d="M300 800V700H480V640"/><path class="pulse" pathLength="1000" style="animation-duration:14s;animation-delay:-10s" d="M900 800V720H1040V640H1200"/><path class="pulse" pathLength="1000" style="animation-duration:10s;animation-delay:-12s" d="M0 700H120V760H260"/><path class="pulse" pathLength="1000" style="animation-duration:16s;animation-delay:-14s" d="M600 0V70H760V30H900"/></svg></div>
 
 <header class="top">
   <div class="wrap">
@@ -81,28 +117,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
     <a href="https://harikrishnadukka.github.io/assets/Hari_Krishna_Resume.pdf">Download resume</a>
     <a href="https://github.com/HariKrishnaDukka">GitHub</a>
   </div>
-  <div class="cycle">
-    <p>How a BLE firmware update moves through MCUboot test-and-confirm:</p>
-    <ol>
-      <li>Upload over BLE</li>
-      <li>Image validated</li>
-      <li>Marked pending</li>
-      <li>Reboot</li>
-      <li>Test boot</li>
-      <li>Confirmed</li>
-    </ol>
-  </div>
+  <figure class="viz"><svg viewBox="0 0 640 190" role="img" aria-label="Animated illustration of a diagnostic tester sending frames on a CAN bus connecting four ECUs in a car"><rect class="bx" x="20" y="78" width="92" height="34" rx="6"/><text class="tx" x="66" y="100">Tester</text><rect class="bx" x="170" y="22" width="46" height="14" rx="4"/><rect class="bx" x="424" y="22" width="46" height="14" rx="4"/><rect class="bx" x="170" y="154" width="46" height="14" rx="4"/><rect class="bx" x="424" y="154" width="46" height="14" rx="4"/><rect class="bx" x="140" y="34" width="360" height="122" rx="50"/><path class="bus" d="M112 95H470"/><path class="stub" d="M205 78V95"/><g class="nd" style="animation-delay:0.0s"><rect class="bx" x="185" y="56" width="40" height="22" rx="4"/><text class="sm" x="205" y="71">ECU</text></g><path class="stub" d="M285 95V112"/><g class="nd" style="animation-delay:0.7s"><rect class="bx" x="265" y="112" width="40" height="22" rx="4"/><text class="sm" x="285" y="127">ECU</text></g><path class="stub" d="M365 78V95"/><g class="nd" style="animation-delay:1.4s"><rect class="bx" x="345" y="56" width="40" height="22" rx="4"/><text class="sm" x="365" y="71">ECU</text></g><path class="stub" d="M445 95V112"/><g class="nd" style="animation-delay:2.0999999999999996s"><rect class="bx" x="425" y="112" width="40" height="22" rx="4"/><text class="sm" x="445" y="127">ECU</text></g><g class="m lr" style="--d:320px;animation-delay:0s"><rect class="pk" x="122" y="88" width="22" height="14" rx="3"/><text class="pt" x="133.0" y="98"></text></g><g class="m lr" style="--d:320px;animation-delay:2.2s"><rect class="pk" x="122" y="88" width="22" height="14" rx="3"/><text class="pt" x="133.0" y="98"></text></g><g class="m rl" style="--d:326px;animation-delay:1.1s"><rect class="pk" x="122" y="88" width="22" height="14" rx="3"/><text class="pt" x="459.0" y="98"></text></g></svg><figcaption>Illustration of frames travelling on a CAN bus. It shows the idea, not a recording from my hardware.</figcaption></figure>
 </div>
 
 <section id="projects">
   <h2>Projects</h2>
+  <p class="stack">Animations illustrate how each technique works. They are not recordings from my hardware.</p>
 
   <article class="case">
     <h3>ECU firmware update over CAN FD with UDS</h3>
     <p class="stack">UDS · ISO-TP · CAN / CAN FD</p>
+    <p class="short">A host tool sends a firmware image to an ECU using standard diagnostic requests (UDS). ISO-TP carries the large messages over CAN and CAN FD.</p>
+    <figure class="viz"><svg viewBox="0 0 640 140" role="img" aria-label="Animated illustration of ISO-TP: first frame, flow control, consecutive frames between tester and ECU"><rect class="bx" x="20" y="45" width="110" height="60" rx="6"/><text class="tx" x="75.0" y="75.0">Host tester</text><text class="sm" x="75.0" y="90.0">UDS client</text><rect class="bx" x="510" y="45" width="110" height="60" rx="6"/><text class="tx" x="565.0" y="75.0">ECU</text><text class="sm" x="565.0" y="90.0">UDS server</text><path class="bus" d="M130 75H510"/><g class="m lr" style="--d:340px;animation-delay:0s"><rect class="pk" x="140" y="52" width="26" height="14" rx="3"/><text class="pt" x="153.0" y="62">FF</text></g><g class="m rl" style="--d:340px;animation-delay:1.2s"><rect class="pk" x="140" y="82" width="26" height="14" rx="3"/><text class="pt" x="153.0" y="92">FC</text></g><g class="m lr" style="--d:340px;animation-delay:2.4s"><rect class="pk" x="140" y="52" width="26" height="14" rx="3"/><text class="pt" x="153.0" y="62">CF</text></g><g class="m lr" style="--d:340px;animation-delay:3.2s"><rect class="pk" x="140" y="52" width="26" height="14" rx="3"/><text class="pt" x="153.0" y="62">CF</text></g><g class="m lr" style="--d:340px;animation-delay:4.0s"><rect class="pk" x="140" y="52" width="26" height="14" rx="3"/><text class="pt" x="153.0" y="62">CF</text></g><text class="sm" x="320" y="125">FF first frame · FC flow control · CF consecutive frame</text></svg><figcaption>ISO-TP splits one large diagnostic message into CAN frames. The receiver controls the pace with flow control.</figcaption></figure>
     <dl>
-      <dt>Problem</dt>
-      <dd>Transfer a firmware image to an ECU using standard diagnostic services.</dd>
       <dt>What I built</dt>
       <dd>A host-side update workflow using UDS services, with ISO-TP segmenting diagnostic data across CAN and CAN FD frames.</dd>
       <!-- TODO: add repo link, the UDS service sequence used, and a CAN trace screenshot. -->
@@ -112,9 +139,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <article class="case">
     <h3>Virtual ECU and diagnostic tester on Linux</h3>
     <p class="stack">SocketCAN · vcan · UDS · ISO-TP</p>
+    <p class="short">A tester and an ECU run as two programs on Linux and talk over a virtual CAN interface. This lets me test diagnostic logic before any hardware exists.</p>
+    <figure class="viz"><svg viewBox="0 0 640 130" role="img" aria-label="Animated illustration of a tester and a virtual ECU exchanging messages over vcan0"><rect class="bx" x="20" y="45" width="110" height="60" rx="6"/><text class="tx" x="75.0" y="75.0">Tester</text><text class="sm" x="75.0" y="90.0">Linux process</text><rect class="bx" x="510" y="45" width="110" height="60" rx="6"/><text class="tx" x="565.0" y="75.0">Virtual ECU</text><text class="sm" x="565.0" y="90.0">Linux process</text><path class="bus" d="M130 75H510"/><text class="sm" x="320" y="68">vcan0 (SocketCAN)</text><g class="m lr" style="--d:340px;animation-delay:0s"><rect class="pk" x="140" y="82" width="30" height="14" rx="3"/><text class="pt" x="155.0" y="92">Req</text></g><g class="m rl" style="--d:340px;animation-delay:1.5s"><rect class="pk" x="140" y="82" width="30" height="14" rx="3"/><text class="pt" x="155.0" y="92">Resp</text></g></svg><figcaption>Two programs talk over a virtual CAN interface, so diagnostic logic runs without a car or hardware.</figcaption></figure>
     <dl>
-      <dt>Problem</dt>
-      <dd>Test diagnostic communication without physical ECU hardware.</dd>
       <dt>What I built</dt>
       <dd>A virtual ECU and a tester exchanging UDS messages over a vcan interface, covering both Classic CAN and CAN FD message flows.</dd>
       <!-- TODO: add repo link and a terminal log of a diagnostic session. -->
@@ -124,9 +151,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <article class="case">
     <h3>BLE firmware update on nRF52833 and nRF5340</h3>
     <p class="stack">nRF Connect SDK 2.7.0 · Zephyr · MCUboot · MCUmgr/SMP</p>
+    <p class="short">A phone uploads new firmware over Bluetooth. MCUboot runs it on trial and keeps the old image as the fallback until the new one is confirmed.</p>
+    <figure class="viz"><svg viewBox="0 0 640 130" role="img" aria-label="Animated illustration of a phone uploading a firmware image over Bluetooth LE into a second flash slot managed by MCUboot"><rect class="bx" x="20" y="30" width="120" height="56" rx="6"/><text class="tx" x="80.0" y="58.0">Phone</text><text class="sm" x="80.0" y="73.0">nRF Device Manager</text><rect class="bx" x="430" y="15" width="190" height="100" rx="6"/><text class="tx" x="525.0" y="70.0">nRF52833 / nRF5340</text><path class="bus" d="M140 58H430"/><text class="sm" x="285" y="50">Bluetooth LE</text><rect class="bx" x="450" y="55" width="150" height="22" rx="3"/><text class="sm" x="525" y="70">Slot 0: running image</text><rect class="bx nd" x="450" y="84" width="150" height="22" rx="3"/><text class="sm" x="525" y="99">Slot 1: new image</text><text class="sm" x="525" y="42">MCUboot</text><g class="m lr" style="--d:250px;animation-delay:0s"><rect class="pk" x="150" y="66" width="26" height="14" rx="3"/><text class="pt" x="163.0" y="76">img</text></g><g class="m lr" style="--d:250px;animation-delay:1.5s"><rect class="pk" x="150" y="66" width="26" height="14" rx="3"/><text class="pt" x="163.0" y="76">img</text></g><g class="m lr" style="--d:250px;animation-delay:3s"><rect class="pk" x="150" y="66" width="26" height="14" rx="3"/><text class="pt" x="163.0" y="76">img</text></g></svg><figcaption>The new image is written to the second slot. The app confirms it after the test boot.</figcaption></figure><ol class="steps"><li>Upload over BLE</li><li>Image checked</li><li>Marked pending</li><li>Reboot</li><li>Test boot</li><li>Confirmed</li></ol>
     <dl>
-      <dt>Problem</dt>
-      <dd>Update device firmware wirelessly and recover safely if the new image fails.</dd>
       <dt>What I built</dt>
       <dd>BLE firmware update using MCUboot test-and-confirm: the new image runs on trial and becomes permanent only after the application confirms it. A custom GATT control input triggers validation of the uploaded image, which is checked with SHA-256 hashing and CRC. I drove updates from nRF Device Manager and nRF Connect for Mobile.</dd>
       <dt>Targets</dt>
@@ -140,9 +167,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <article class="case">
     <h3>Dual-core calculator on STM32H745</h3>
     <p class="stack">STM32H745I-DISCO · Zephyr · HSEM · shared SRAM · LVGL</p>
+    <p class="short">Two processor cores on one chip cooperate. One sends a calculation request, the other answers, using shared memory and a hardware lock.</p>
+    <figure class="viz"><svg viewBox="0 0 640 130" role="img" aria-label="Animated illustration of a request passing from the Cortex-M7 through shared SRAM to the Cortex-M4 and the result returning"><rect class="bx" x="20" y="35" width="130" height="60" rx="6"/><text class="tx" x="85.0" y="65.0">Cortex-M7</text><text class="sm" x="85.0" y="80.0">Zephyr</text><rect class="bx" x="260" y="35" width="120" height="60" rx="6"/><text class="tx" x="320.0" y="70.0">Shared SRAM</text><rect class="bx" x="490" y="35" width="130" height="60" rx="6"/><text class="tx" x="555.0" y="65.0">Cortex-M4</text><text class="sm" x="555.0" y="80.0">Bare-metal</text><path class="bus" d="M150 65H260M380 65H490"/><text class="sm" x="320" y="115">HSEM lock · interrupt notifies the other core</text><g class="m lr" style="--d:70px;animation-delay:0s"><rect class="pk" x="158" y="50" width="30" height="14" rx="3"/><text class="pt" x="173.0" y="60">Req</text></g><g class="m lr" style="--d:70px;animation-delay:1.0s"><rect class="pk" x="388" y="50" width="30" height="14" rx="3"/><text class="pt" x="403.0" y="60">Req</text></g><g class="m rl" style="--d:70px;animation-delay:2.0s"><rect class="pk" x="388" y="72" width="30" height="14" rx="3"/><text class="pt" x="403.0" y="82">Res</text></g><g class="m rl" style="--d:70px;animation-delay:3.0s"><rect class="pk" x="158" y="72" width="30" height="14" rx="3"/><text class="pt" x="173.0" y="82">Res</text></g></svg><figcaption>The M7 writes a request to shared memory, the M4 computes and writes the result back.</figcaption></figure>
     <dl>
-      <dt>Problem</dt>
-      <dd>Exchange requests and results between two processor cores safely.</dd>
       <dt>What I built</dt>
       <dd>Zephyr on the Cortex-M7 and bare-metal firmware on the Cortex-M4. The cores pass calculator requests and results through shared SRAM, with HSEM for synchronization and an interrupt to notify the other core.</dd>
       <!-- TODO: add repo link and a photo of the board running the calculator. -->
