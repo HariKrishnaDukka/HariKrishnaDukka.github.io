@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-label="BLE FOTA sequence diagram with mobile or host client, BLE GATT transport, MCUmgr SMP, image management, flash slots and MCUboot">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111e31"/><stop offset="1" stop-color="#080e18"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#43d9c2"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#43d9c2"/></marker>
+</defs>
+<rect width="1400" height="900" rx="24" fill="url(#bg)"/>
+<g opacity=".12" stroke="#66819e"><path d="M0 60H1400M0 120H1400M0 180H1400M0 240H1400M0 300H1400M0 360H1400M0 420H1400M0 480H1400M0 540H1400M0 600H1400M0 660H1400M0 720H1400M0 780H1400M0 840H1400"/></g>
+<text x="55" y="65" fill="#43d9c2" font-family="monospace" font-size="18" letter-spacing="3">BLE FIRMWARE UPDATE · SEQUENCE VIEW</text>
+<text x="55" y="105" fill="#b4c5d8" font-family="Arial" font-size="20">Conceptual workflow based on the technologies listed in the supplied resume</text>
+<!-- participants -->
+<g font-family="Arial" text-anchor="middle">
+ <rect x="55" y="145" width="220" height="70" rx="10" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+ <text x="165" y="175" fill="#edf5ff" font-size="18" font-weight="bold">BLE CLIENT</text><text x="165" y="198" fill="#a9bfd4" font-size="13">Upload application</text>
+ <rect x="335" y="145" width="220" height="70" rx="10" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+ <text x="445" y="175" fill="#edf5ff" font-size="18" font-weight="bold">BLE GATT</text><text x="445" y="198" fill="#a9bfd4" font-size="13">Zephyr Bluetooth stack</text>
+ <rect x="615" y="145" width="220" height="70" rx="10" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+ <text x="725" y="175" fill="#edf5ff" font-size="18" font-weight="bold">MCUmgr / SMP</text><text x="725" y="198" fill="#a9bfd4" font-size="13">Image management</text>
+ <rect x="895" y="145" width="220" height="70" rx="10" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+ <text x="1005" y="175" fill="#edf5ff" font-size="18" font-weight="bold">IMAGE STORAGE</text><text x="1005" y="198" fill="#a9bfd4" font-size="13">Flash image slots</text>
+ <rect x="1175" y="145" width="170" height="70" rx="10" fill="#2a2342" stroke="#a78bfa" stroke-width="2"/>
+ <text x="1260" y="175" fill="#edf5ff" font-size="18" font-weight="bold">MCUboot</text><text x="1260" y="198" fill="#c6b9f2" font-size="13">Boot decision</text>
+</g>
+<g stroke="#55718d" stroke-dasharray="8 8" stroke-width="2">
+ <path d="M165 215V790M445 215V790M725 215V790M1005 215V790M1260 215V790"/>
+</g>
+<!-- message arrows and labels -->
+<g font-family="Arial" font-size="15" fill="#dce8f5" stroke="#43d9c2" stroke-width="2" marker-end="url(#arr)">
+ <path d="M165 270H445"/><path d="M445 330H725"/><path d="M725 390H1005"/><path d="M1005 450H725"/><path d="M725 510H445"/><path d="M445 570H165"/>
+</g>
+<g font-family="Arial" font-size="15" fill="#dce8f5">
+ <text x="305" y="255" text-anchor="middle">Connect / discover service</text>
+ <text x="585" y="315" text-anchor="middle">SMP image upload request</text>
+ <text x="865" y="375" text-anchor="middle">Write image chunks</text>
+ <text x="865" y="435" text-anchor="middle">Upload status / response</text>
+ <text x="585" y="495" text-anchor="middle">Progress / completion status</text>
+ <text x="305" y="555" text-anchor="middle">Client reports transfer result</text>
+</g>
+<!-- reboot and boot validation phase -->
+<rect x="80" y="620" width="1040" height="145" rx="14" fill="#122237" stroke="#38536f"/>
+<text x="105" y="652" fill="#a78bfa" font-family="monospace" font-size="15" letter-spacing="2">REBOOT / IMAGE LIFECYCLE</text>
+<g font-family="Arial" font-size="15">
+ <path d="M1005 685H1260" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+ <text x="1130" y="672" fill="#e5dcff" text-anchor="middle">Reset / boot selection</text>
+ <text x="110" y="700" fill="#dbe6f3">1. Image received in secondary slot (layout depends on project configuration)</text>
+ <text x="110" y="728" fill="#dbe6f3">2. Bootloader evaluates image metadata / signature according to configured policy</text>
+ <text x="110" y="753" fill="#dbe6f3">3. New image must be confirmed by running application when test/revert mode is used</text>
+</g>
+<rect x="1175" y="700" width="170" height="65" rx="10" fill="#2a2342" stroke="#a78bfa" stroke-width="2"/>
+<text x="1260" y="727" fill="#edf5ff" font-family="Arial" font-size="16" text-anchor="middle" font-weight="bold">CONFIRM / REVERT</text>
+<text x="1260" y="748" fill="#c6b9f2" font-family="Arial" font-size="12" text-anchor="middle">Configured policy</text>
+<text x="55" y="840" fill="#90a6bf" font-family="monospace" font-size="13">CONCEPTUAL SEQUENCE · EXACT GATT SERVICE, SLOT LAYOUT, SWAP MODE AND CONFIRMATION API MUST MATCH THE PROJECT CONFIGURATION</text>
+</svg>

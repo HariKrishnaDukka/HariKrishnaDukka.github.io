@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-label="Virtual ECU Test Architecture">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d30"/><stop offset="1" stop-color="#090f1a"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#43d9c2"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="650" rx="24" fill="url(#bg)"/>
+<g opacity=".16" stroke="#54708e" stroke-width="1">
+<path d="M40 0V650"/>
+<path d="M80 0V650"/>
+<path d="M120 0V650"/>
+<path d="M160 0V650"/>
+<path d="M200 0V650"/>
+<path d="M240 0V650"/>
+<path d="M280 0V650"/>
+<path d="M320 0V650"/>
+<path d="M360 0V650"/>
+<path d="M400 0V650"/>
+<path d="M440 0V650"/>
+<path d="M480 0V650"/>
+<path d="M520 0V650"/>
+<path d="M560 0V650"/>
+<path d="M600 0V650"/>
+<path d="M640 0V650"/>
+<path d="M680 0V650"/>
+<path d="M720 0V650"/>
+<path d="M760 0V650"/>
+<path d="M800 0V650"/>
+<path d="M840 0V650"/>
+<path d="M880 0V650"/>
+<path d="M920 0V650"/>
+<path d="M960 0V650"/>
+<path d="M1000 0V650"/>
+<path d="M1040 0V650"/>
+<path d="M1080 0V650"/>
+<path d="M1120 0V650"/>
+<path d="M1160 0V650"/>
+<path d="M0 40H1200"/>
+<path d="M0 80H1200"/>
+<path d="M0 120H1200"/>
+<path d="M0 160H1200"/>
+<path d="M0 200H1200"/>
+<path d="M0 240H1200"/>
+<path d="M0 280H1200"/>
+<path d="M0 320H1200"/>
+<path d="M0 360H1200"/>
+<path d="M0 400H1200"/>
+<path d="M0 440H1200"/>
+<path d="M0 480H1200"/>
+<path d="M0 520H1200"/>
+<path d="M0 560H1200"/>
+<path d="M0 600H1200"/>
+<path d="M0 640H1200"/>
+</g>
+<text x="58" y="66" fill="#43d9c2" font-family="monospace" font-size="17" letter-spacing="3">VIRTUAL ECU TEST ARCHITECTURE</text>
+<text x="58" y="101" fill="#9eb2c9" font-family="Arial,sans-serif" font-size="20">Linux SocketCAN · vcan · UDS / ISO-TP</text>
+<g stroke="#4c7389" stroke-width="3" fill="none" opacity=".9">
+<path d="M295 297.5 H325.0 V297.5 H355" marker-end="url(#arrow)"/>
+<path d="M585 297.5 H615.0 V297.5 H645" marker-end="url(#arrow)"/>
+<path d="M875 297.5 H905.0 V297.5 H935" marker-end="url(#arrow)"/>
+</g>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3z" fill="#43d9c2"/></marker></defs>
+<rect x="65" y="235" width="230" height="125" rx="14" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+<text x="180.0" y="272" text-anchor="middle" fill="#edf5ff" font-family="Arial,sans-serif" font-weight="700" font-size="21">TESTER</text>
+<text x="180.0" y="303" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">Diagnostic client</text>
+<text x="180.0" y="325" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">Test cases</text>
+<rect x="355" y="235" width="230" height="125" rx="14" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+<text x="470.0" y="272" text-anchor="middle" fill="#edf5ff" font-family="Arial,sans-serif" font-weight="700" font-size="21">SOCKETCAN</text>
+<text x="470.0" y="303" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">CAN interface API</text>
+<text x="470.0" y="325" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">Frame TX / RX</text>
+<rect x="645" y="235" width="230" height="125" rx="14" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+<text x="760.0" y="272" text-anchor="middle" fill="#edf5ff" font-family="Arial,sans-serif" font-weight="700" font-size="21">vcan0</text>
+<text x="760.0" y="303" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">Virtual CAN link</text>
+<text x="760.0" y="325" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">Software-only bus</text>
+<rect x="935" y="235" width="230" height="125" rx="14" fill="#173047" stroke="#43d9c2" stroke-width="2"/>
+<text x="1050.0" y="272" text-anchor="middle" fill="#edf5ff" font-family="Arial,sans-serif" font-weight="700" font-size="21">VIRTUAL ECU</text>
+<text x="1050.0" y="303" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">ISO-TP / UDS</text>
+<text x="1050.0" y="325" text-anchor="middle" fill="#a9bfd4" font-family="Arial,sans-serif" font-size="15">ECU state simulation</text>
+<text x="58" y="590" fill="#8ca3bd" font-family="monospace" font-size="13">SOFTWARE VALIDATION ONLY · vcan DOES NOT MODEL PHYSICAL CAN ELECTRICAL BEHAVIOUR</text>
+<text x="1140" y="620" text-anchor="end" fill="#54708e" font-family="monospace" font-size="12">HK / ENGINEERING PORTFOLIO</text>
+</svg>
