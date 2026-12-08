@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hari Krishna Dukka | Embedded Firmware and Automotive V&amp;V Engineer</title>
@@ -87,6 +88,23 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bgimg{opacity:.28}}
 @keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.5%,1%)}}
 @media(prefers-reduced-motion:reduce){.bgimg{animation:none}}
+.marq{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--surface);padding:12px 0}
+.marq .tr{display:inline-flex;animation:mq 35s linear infinite}
+.marq span{font-size:26px;font-weight:600;letter-spacing:.1em;color:var(--muted);padding-right:40px}
+.marq span b{color:var(--accent);font-weight:600;padding-left:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tile{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--accent-bg),var(--surface))}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s ease}
+.tile i{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s ease}
+.tile:hover svg{transform:scale(1.04)}
+.tile div{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(8,14,20,.82));color:#fff}
+.tile strong{display:block;font-size:18px;font-weight:600}
+.tile small{font-size:14px;opacity:.85}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.marq .tr{animation:none}.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s ease}
+.tile i{transition:none}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -98,6 +116,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
     <strong>Hari Krishna Dukka</strong>
     <nav aria-label="Primary">
       <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
       <a href="#vv">Verification</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
@@ -106,6 +125,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   </div>
 </header>
 
+<div class="marq" aria-hidden="true"><div class="tr"><span>EMBEDDED FIRMWARE<b>/</b></span><span>AUTOMOTIVE<b>/</b></span><span>CAN FD<b>/</b></span><span>UDS<b>/</b></span><span>ISO-TP<b>/</b></span><span>ZEPHYR<b>/</b></span><span>V&amp;V<b>/</b></span><span>EMBEDDED FIRMWARE<b>/</b></span><span>AUTOMOTIVE<b>/</b></span><span>CAN FD<b>/</b></span><span>UDS<b>/</b></span><span>ISO-TP<b>/</b></span><span>ZEPHYR<b>/</b></span><span>V&amp;V<b>/</b></span></div></div>
 <main>
 <div class="wrap">
 
@@ -179,6 +199,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
   <p class="stack">Earlier prototypes: CAN messaging with MCP2515 modules analyzed in TSMaster, an ultrasonic/IMU/camera obstacle-detection experiment, and a face-recognition access-control demo using Python, OpenCV and Arduino.</p>
 </section>
 
+<section id="gallery">
+  <h2>Gallery</h2>
+  <p>Diagrams of the protocols and setups behind my work.</p>
+  <div class="tiles"><div class="tile"><svg viewBox="0 0 320 200" role="img" aria-label="CAN frame structure"><rect class="bx" x="16" y="60" width="20" height="34" rx="3"/><text class="sm" x="26.0" y="81.0">SOF</text><rect class="bx" x="36" y="60" width="52" height="34" rx="3"/><text class="sm" x="62.0" y="81.0">ID</text><rect class="bx" x="88" y="60" width="40" height="34" rx="3"/><text class="sm" x="108.0" y="81.0">Ctrl</text><rect class="pk" x="128" y="60" width="88" height="34" rx="3"/><text class="pt" x="172.0" y="81.0">Data</text><rect class="bx" x="216" y="60" width="44" height="34" rx="3"/><text class="sm" x="238.0" y="81.0">CRC</text><rect class="bx" x="260" y="60" width="24" height="34" rx="3"/><text class="sm" x="272.0" y="81.0">ACK</text><rect class="bx" x="284" y="60" width="20" height="34" rx="3"/><text class="sm" x="294.0" y="81.0">EOF</text><text class="tx" x="160" y="40">CAN data frame</text><text class="sm" x="160" y="120">Identifier sets priority · up to 8 data bytes (64 on CAN FD)</text></svg><div><strong>CAN frame structure</strong><small>Fields of a CAN data frame</small></div></div><div class="tile"><svg viewBox="0 0 320 200" role="img" aria-label="UDS diagnostics"><text class="tx" x="160" y="22">UDS request and response</text><path class="stub" d="M70 36V138M250 36V138"/><rect class="bx" x="36" y="30" width="68" height="16" rx="3"/><text class="sm" x="70.0" y="42.0">Tester</text><rect class="bx" x="216" y="30" width="68" height="16" rx="3"/><text class="sm" x="250.0" y="42.0">ECU</text><path class="bus" style="stroke-width:1.8" d="M74 66H246"/><path class="stub" d="M246 66l-6 -4M246 66l-6 4"/><text class="sm" x="160" y="62">0x10 Session control</text><path class="bus" style="stroke-width:1.8" d="M246 88H74"/><path class="stub" d="M74 88l6 -4M74 88l6 4"/><text class="sm" x="160" y="84">0x50 Positive response</text><path class="bus" style="stroke-width:1.8" d="M74 110H246"/><path class="stub" d="M246 110l-6 -4M246 110l-6 4"/><text class="sm" x="160" y="106">0x22 Read data by ID</text><path class="bus" style="stroke-width:1.8" d="M246 132H74"/><path class="stub" d="M74 132l6 -4M74 132l6 4"/><text class="sm" x="160" y="128">0x62 Positive response</text></svg><div><strong>UDS diagnostics</strong><small>Request and response services</small></div></div><div class="tile"><svg viewBox="0 0 320 200" role="img" aria-label="Validation"><text class="tx" x="160" y="22">Validation flow</text><rect class="bx" x="10" y="62" width="54" height="34" rx="3"/><text class="sm" x="37.0" y="83.0">Test case</text><path class="stub" d="M64 79h7"/><rect class="bx" x="71" y="62" width="54" height="34" rx="3"/><text class="sm" x="98.0" y="83.0">Run on target</text><path class="stub" d="M125 79h7"/><rect class="bx" x="132" y="62" width="54" height="34" rx="3"/><text class="sm" x="159.0" y="83.0">Capture trace</text><path class="stub" d="M186 79h7"/><rect class="bx" x="193" y="62" width="54" height="34" rx="3"/><text class="sm" x="220.0" y="83.0">Compare</text><path class="stub" d="M247 79h7"/><rect class="pk" x="254" y="62" width="54" height="34" rx="3"/><text class="pt" x="281.0" y="83.0">Pass / fail</text><text class="sm" x="160" y="122">Expected result vs actual result, logged each run</text></svg><div><strong>Validation</strong><small>How a test result is recorded</small></div></div><div class="tile"><svg viewBox="0 0 320 200" role="img" aria-label="Bench setup"><text class="tx" x="160" y="22">Typical CAN bench setup</text><rect class="bx" x="14" y="58" width="82" height="40" rx="3"/><text class="sm" x="55.0" y="82.0">PC + tester tool</text><rect class="bx" x="120" y="58" width="80" height="40" rx="3"/><text class="sm" x="160.0" y="82.0">CAN interface</text><rect class="bx" x="224" y="58" width="82" height="40" rx="3"/><text class="sm" x="265.0" y="82.0">ECU / dev board</text><path class="bus" d="M96 78H120M200 78H224"/><path class="bus" style="stroke-width:2" d="M120 118H306"/><text class="sm" x="215" y="136">CAN H / CAN L</text></svg><div><strong>Bench setup</strong><small>PC, CAN interface and ECU</small></div></div></div>
+</section>
+
 <section id="vv">
   <h2>Verification and validation</h2>
   <p>Firmware is only finished once it has been tested. These are the methods I have used so far.</p>
@@ -238,5 +264,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);f
 </main>
 
 <footer><div class="wrap">© Hari Krishna Dukka</div></footer>
+<script>
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window){
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll(".case,.tile,.job,.skills>div").forEach(function(n){n.classList.add("rv");o.observe(n)});
+}
+</script>
 </body>
 </html>
